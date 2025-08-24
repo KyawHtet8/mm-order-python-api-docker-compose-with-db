@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import List, Optional
 from fastapi import FastAPI, HTTPException, Depends
 from pydantic import BaseModel, Field
-from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime
+from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime, text
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, Session
 import os
@@ -112,8 +112,8 @@ async def health_check(db: Session = Depends(get_db)):
     Health check endpoint to verify API and database connectivity
     """
     try:
-        # Test database connection
-        db.execute("SELECT 1")
+        # Wrap the SQL query with text()
+        db.execute(text("SELECT 1"))
         db_status = "connected"
     except Exception as e:
         db_status = f"error: {str(e)}"
